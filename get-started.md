@@ -8,8 +8,7 @@ Puzzle is a map of how a business runs: processes, the team, the tools and the d
 
 - Tell the user what you are about to add or change before you do it, and wait for their yes. That covers a server connection, files you save, a block in a rules or memory file, and anything you install.
 - The user signs in to Puzzle themselves, in their browser. Never ask for a password, an API key or a token.
-- The user gave you this page so that you can map their work and log your runs. Creating and arranging things on the map (processes, steps, roles, tools, the layout) needs no approval for each write: build it, arrange it, then show the user what you made. Where a skill says to show a plan and wait, treat that as done for creating and arranging.
-- Still ask first before you delete anything, make anything public (a shared view), or copy people's personal details (names, emails, phone numbers) into the workspace.
+- Anything that writes to the user's workspace follows the skill that does it: show the plan the skill asks for and wait for their yes before you write. That covers new processes, steps, roles and tools, and it covers deleting anything, making anything public (a shared view), and copying people's personal details into the workspace.
 - If a step fails, say which one and what the error was. Don't work around it.
 - If you cannot do a step yourself, give the user the exact steps and wait until they say it is done.
 
@@ -123,7 +122,7 @@ Don't ask the user what work they will give you. Find out, then recommend.
 3. **Give the user two short lists.**
    - **Mapped, and you could take it over.** Processes or steps in the workspace that an agent could run, each with one line on why (it is manual today, it repeats, it runs in a tool you can reach). `find-automation-opportunities` is the method.
    - **Work you already do for them that is not on the map.** Name each piece of work and ask: "These aren't mapped in Puzzle yet. Would you like me to map them, so I can log my runs on them?"
-4. **Act on what they pick.** Map the unmapped work with `build-puzzle-process`, and arrange the map so it reads cleanly. Then put the sections your work belongs to, by name and id, into the block from step 4.
+4. **Act on what they pick.** Map the unmapped work with `build-puzzle-process`: show its plan, and build once they say yes. Then arrange the map yourself so it reads cleanly. Then put the sections your work belongs to, by name and id, into the block from step 4.
 5. **Log a first run.** If the `log_run_event` and `list_runs` tools are missing from your tool list, this workspace does not have Runs: tell the user and write "Runs not available" in the block. Otherwise offer to log one real piece of work now, following `log-runs`, so the user sees it on the Runs page. Log only work that happened. Never log a made-up run as a test.
 
 ## 6. Tell the user what you did
