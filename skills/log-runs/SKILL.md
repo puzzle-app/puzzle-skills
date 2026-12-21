@@ -157,7 +157,7 @@ Zapier, Make, n8n and scripts report through the workspace's Runs webhook, not t
 ```
 POST /webhooks/runs/<workspace id>                  (each event names its step_id)
 POST /webhooks/runs/<workspace id>/steps/<step id>  (every event defaults to that step)
-Authorization: Bearer <the workspace's Runs token>
+Authorization: Bearer YOUR_RUNS_TOKEN
 ```
 
 The body is one event, an array, or `{"events": [...]}`, with the fields above plus an optional `payload` (JSON, up to 16 KB). `status` takes `success` (or `done`), `failed` or `waiting`, and `final: true` ends the run, as above; a Waiting event needs a note saying what is needed, and a system that sets Waiting checks the run the same way before it carries on. The URL and token are in the workspace's Runs settings, and only a person in the app can see or rotate the token. A 404 means Runs is off for the workspace, a 402 means the Starter allowance is used up, and a 429 means more than 120 requests a minute. Never ask for the token in chat or write it into a step, note or asset. When `build-puzzle-process` maps an Automation step, offer to add the webhook call as that automation's last action, so the automation's runs show beside the agents'.

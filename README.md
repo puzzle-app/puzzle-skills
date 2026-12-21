@@ -53,7 +53,7 @@ Or inside a session: `/plugin marketplace add puzzle-app/puzzle-skills`, then `/
 claude plugin install puzzle@puzzle-skills --scope user
 ```
 
-Then run `/mcp` in a session, pick `plugin:puzzle:puzzle` and sign in. Details in [plugins/puzzle](plugins/puzzle/README.md).
+Then run `/mcp` in a session, pick `plugin:puzzle:puzzle` and sign in. Details in [puzzle-plugins/puzzle](https://github.com/puzzle-app/puzzle-plugins/tree/main/puzzle).
 
 **Claude Code, with run logging on by default.** The `log-runs` skill loads when an agent reaches for it. To have every session record its work on a mapped process as runs without being asked, add the opt-in `puzzle-runs` plugin. It tells the agent to log at the start of each session and reminds it once to close a run it left open:
 
@@ -61,7 +61,7 @@ Then run `/mcp` in a session, pick `plugin:puzzle:puzzle` and sign in. Details i
 claude plugin install puzzle-runs@puzzle-skills --scope user
 ```
 
-It needs a Puzzle connection on a workspace that has Runs. A project can pin the process its work belongs to in `.claude/puzzle-runs.json`. Details in [plugins/puzzle-runs](plugins/puzzle-runs/README.md).
+It needs a Puzzle connection on a workspace that has Runs. A project can pin the process its work belongs to in `.claude/puzzle-runs.json`. Details in [puzzle-plugins/puzzle-runs](https://github.com/puzzle-app/puzzle-plugins/tree/main/puzzle-runs).
 
 **Claude Code, without the marketplace.** Clone the repo into your skills folder. Claude Code loads any folder there that carries a plugin manifest:
 
@@ -126,7 +126,6 @@ Three rules every write skill shares. The agent reads the workspace before it wr
 ```text
 skills/<name>/SKILL.md      one folder per skill; add your own alongside
 .claude-plugin/             the plugin and marketplace manifests
-scripts/package.sh          zips each skill into dist/<name>.skill for upload
 ```
 
 Fork it, keep the sixteen, add the skills your operation needs: a client's naming conventions, a regulated approval path, a house style for notes. Skills that are specific to one business belong in that business's fork, not here.
@@ -138,6 +137,7 @@ Fork it, keep the sixteen, add the skills your operation needs: a client's namin
 
 ## Versions
 
+- **v1.14.1** (2026-12-21): this repository now holds only the skills, so it can be listed in the Claude plugin directory. The `puzzle` and `puzzle-runs` plugins and the packaging script moved to [puzzle-app/puzzle-plugins](https://github.com/puzzle-app/puzzle-plugins); this marketplace still lists both, so every install and update command is unchanged. The plugin manifest carries a version. log-runs: the webhook example shows a placeholder token.
 - **v1.14** (2026-12-18): released with the Puzzle app's run priority, snooze, capture-URL and Activity log changes. log-runs: a run has a priority (high, medium or low; unset reads as medium); agents set it on the Waiting event by how much waits on the answer, and a priority a person sets in the app wins. A run a person snoozed is still waiting: the agent doesn't go on and doesn't nudge, since any new event ends the snooze. `list_runs` returns priority, its source and setter, and `snoozed_until`, and filters by priority; `status: "waiting"` includes snoozed runs. The step capture URL (`get_capture_url`) is documented, with `final: true` on the closing event; finished Vercel deploys close themselves. read-the-map sends "who changed this, what changed lately" to the new `list_activities` tool, and change-impact reads the last 30 days of activity on what a change touches. This release also carries v1.13.1, which was never released on its own.
 - **v1.13.1** (2026-12-02): log-runs: notes written for a person who was not there. Each note says what was done, to which record and for whom, and what comes next, in one to three sentences, with names before IDs, at most three links, and no file paths, internal IDs or "URL not available". Before-and-after examples from real runs. No other skill changed.
 - **v1.13** (2026-12-02): log-runs and puzzle-runs learn the Waiting status (human in the loop). An agent that needs a person sets `status: "waiting"` with a note saying what is needed; a Waiting run is open, not abandoned, the one run with no final event. A person resolves it in the app with Mark done (a final Success event, the run reads Completed) or Hand back (a success that is not final, whose note is the answer, the run stays In progress). New rule, check after Waiting: Puzzle does not notify the agent, so before picking the work up again it reads the run's events with `list_runs` and acts on the newest one. The Runs webhook accepts `waiting` too. Runs also move to the dot model: each event has its own outcome (success, failed, or waiting, shown as Needs input), the new `final: true` on log_run_event and the webhook marks the event that ends the run (Completed), success alone no longer ends a run, the run's state (in_progress, waiting, completed, failed) is read from its latest event, and a retry is simply the step logged again. The puzzle-runs hook treats an event with `final: true`, or `waiting`, as ending a run for its once-per-run reminder.

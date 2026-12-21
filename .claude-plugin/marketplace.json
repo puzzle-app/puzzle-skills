@@ -1,8 +1,7 @@
 {
   "name": "puzzle-skills",
   "owner": {
-    "name": "Puzzle",
-    "url": "https://puzzleapp.io"
+    "name": "Puzzle"
   },
   "plugins": [
     {
@@ -12,12 +11,20 @@
     },
     {
       "name": "puzzle",
-      "source": "./plugins/puzzle",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/puzzle-app/puzzle-plugins.git",
+        "path": "puzzle"
+      },
       "description": "Puzzle in one install: the Puzzle MCP connector plus the sixteen skills (installs puzzle-skills as a dependency)."
     },
     {
       "name": "puzzle-runs",
-      "source": "./plugins/puzzle-runs",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/puzzle-app/puzzle-plugins.git",
+        "path": "puzzle-runs"
+      },
       "description": "Opt-in run logging: agents record mapped work as runs without being asked, and are reminded once to close open runs (installs puzzle-skills as a dependency)."
     }
   ],
