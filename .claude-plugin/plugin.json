@@ -1,12 +1,14 @@
 {
   "name": "puzzle-skills",
-  "version": "1.14.3",
+  "version": "1.14.4",
   "description": "Puzzle in one install: the Puzzle MCP connector plus sixteen skills that make an agent competent in a Puzzle workspace: start in the right place, read the map, build a process, interview for one, map the team, map tools and data, map the assets inside them, log a decision, cost a process, find automation opportunities, audit the map, log agent runs and tool spend.",
   "author": {
     "name": "Brian Ragone",
     "url": "https://puzzleapp.io"
   },
   "repository": "https://github.com/puzzle-app/puzzle-skills",
+  "homepage": "https://puzzleapp.io",
+  "privacyPolicyUrl": "https://www.puzzleapp.io/privacy-policy",
   "license": "MIT",
   "keywords": [
     "puzzle",

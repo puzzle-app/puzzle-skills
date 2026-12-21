@@ -136,6 +136,7 @@ Fork it, keep the sixteen, add the skills your operation needs: a client's namin
 
 ## Versions
 
+- **v1.14.4** (2026-12-21): the plugin manifest names Puzzle's privacy policy, for the Claude plugin directory. No skill changed.
 - **v1.14.3** (2026-12-21): tidy-up. The retired `puzzle` plugin is no longer listed; `puzzle-skills` is the one install for the skills and the connector, and `puzzle-runs` is the one optional extra. The setup page installs the plugin first in Claude Code, so the connection and the skills arrive together. README: install paths in one order, a dead link removed. No skill changed.
 - **v1.14.2** (2026-12-21): the plugin includes the Puzzle connector. Installing `puzzle-skills` now gives the sixteen skills and the Puzzle MCP server in one step; a session that already has Puzzle connected at the same address keeps its own connection. The separate `puzzle` plugin is retired: it stays listed so earlier installs keep working, and only installs `puzzle-skills`. No skill changed.
 - **v1.14.1** (2026-12-21): this repository now holds only the skills, so it can be listed in the Claude plugin directory. The `puzzle` and `puzzle-runs` plugins and the packaging script moved to [puzzle-app/puzzle-plugins](https://github.com/puzzle-app/puzzle-plugins); this marketplace still lists both, so every install and update command is unchanged. The plugin manifest carries a version. log-runs: the webhook example shows a placeholder token.
