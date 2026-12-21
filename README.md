@@ -163,6 +163,10 @@ Fork it, keep the sixteen, add the skills your operation needs: a client's namin
 - **v1.0.1** (2026-10-22): build-puzzle-process description shortened to fit the 1,024-character limit on skill uploads, so the `.skill` file saves in claude.ai, Desktop and Cowork without editing.
 - **v1.0** (2026-10-21): the nine skills, the plugin manifests, the packaged `.skill` files.
 
+## Privacy
+
+The skills are text files and send nothing by themselves. The Puzzle connector talks to your Puzzle workspace at `app.puzzleapp.io`, under [Puzzle's privacy policy](https://www.puzzleapp.io/privacy-policy).
+
 ## License
 
 [MIT](LICENSE). Built by [Brian Ragone](https://www.linkedin.com/in/bragone/), founder of [Puzzle](https://puzzleapp.io).
