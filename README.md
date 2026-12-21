@@ -47,13 +47,7 @@ claude plugin install puzzle-skills@puzzle-skills --scope user
 
 Or inside a session: `/plugin marketplace add puzzle-app/puzzle-skills`, then `/plugin install puzzle-skills@puzzle-skills`. Skills arrive namespaced, so `/puzzle-skills:read-the-map` and friends. `claude plugin update puzzle-skills@puzzle-skills` pulls new versions.
 
-**Claude Code, with the Puzzle connector included.** If Puzzle isn't connected to Claude Code yet, install the `puzzle` plugin from the same marketplace instead. It adds the Puzzle MCP server and brings these skills with it as a dependency:
-
-```bash
-claude plugin install puzzle@puzzle-skills --scope user
-```
-
-Then run `/mcp` in a session, pick `plugin:puzzle:puzzle` and sign in. Details in [puzzle-plugins/puzzle](https://github.com/puzzle-app/puzzle-plugins/tree/main/puzzle).
+The plugin includes the Puzzle connector (the MCP server at `https://app.puzzleapp.io/mcp`). If Puzzle isn't connected yet, start a new session, run `/mcp`, pick `plugin:puzzle-skills:puzzle` and sign in; Puzzle asks which workspace to connect. If Puzzle is already connected at that address, Claude Code keeps your connection and hides the plugin's copy, so you don't get two.
 
 **Claude Code, with run logging on by default.** The `log-runs` skill loads when an agent reaches for it. To have every session record its work on a mapped process as runs without being asked, add the opt-in `puzzle-runs` plugin. It tells the agent to log at the start of each session and reminds it once to close a run it left open:
 
@@ -137,6 +131,7 @@ Fork it, keep the sixteen, add the skills your operation needs: a client's namin
 
 ## Versions
 
+- **v1.14.2** (2026-12-21): the plugin includes the Puzzle connector. Installing `puzzle-skills` now gives the sixteen skills and the Puzzle MCP server in one step; a session that already has Puzzle connected at the same address keeps its own connection. The separate `puzzle` plugin is retired: it stays listed so earlier installs keep working, and only installs `puzzle-skills`. No skill changed.
 - **v1.14.1** (2026-12-21): this repository now holds only the skills, so it can be listed in the Claude plugin directory. The `puzzle` and `puzzle-runs` plugins and the packaging script moved to [puzzle-app/puzzle-plugins](https://github.com/puzzle-app/puzzle-plugins); this marketplace still lists both, so every install and update command is unchanged. The plugin manifest carries a version. log-runs: the webhook example shows a placeholder token.
 - **v1.14** (2026-12-18): released with the Puzzle app's run priority, snooze, capture-URL and Activity log changes. log-runs: a run has a priority (high, medium or low; unset reads as medium); agents set it on the Waiting event by how much waits on the answer, and a priority a person sets in the app wins. A run a person snoozed is still waiting: the agent doesn't go on and doesn't nudge, since any new event ends the snooze. `list_runs` returns priority, its source and setter, and `snoozed_until`, and filters by priority; `status: "waiting"` includes snoozed runs. The step capture URL (`get_capture_url`) is documented, with `final: true` on the closing event; finished Vercel deploys close themselves. read-the-map sends "who changed this, what changed lately" to the new `list_activities` tool, and change-impact reads the last 30 days of activity on what a change touches. This release also carries v1.13.1, which was never released on its own.
 - **v1.13.1** (2026-12-02): log-runs: notes written for a person who was not there. Each note says what was done, to which record and for whom, and what comes next, in one to three sentences, with names before IDs, at most three links, and no file paths, internal IDs or "URL not available". Before-and-after examples from real runs. No other skill changed.

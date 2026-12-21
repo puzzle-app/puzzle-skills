@@ -135,8 +135,7 @@ Steps 1 to 6 are enough in Claude Code too. This section is an extra for Claude 
 
 | Plugin | What it gives |
 |---|---|
-| `puzzle` | The connection to Puzzle (the MCP server). |
-| `puzzle-skills` | The skills. Step 3 installed it; either of the other two also brings it. |
+| `puzzle-skills` | The skills and the connection to Puzzle (the MCP server). Step 3 installed it; `puzzle-runs` also brings it. |
 | `puzzle-runs` | Run logging: every session starts with the instruction to record mapped work as runs, and you are reminded once to close a run you left open. |
 
 First see what is already there. Run these in the shell:
@@ -159,13 +158,8 @@ claude mcp list
 
 The first command says the marketplace is already added if it is; that is fine. Then install only what is missing:
 
-- **`puzzle`**: install it unless the plugin is already listed, or `claude mcp list` already shows a server at `https://app.puzzleapp.io/mcp`. A user who connected Puzzle another way, step 1 included, keeps that connection; don't add a second one.
 - **`puzzle-runs`**: install it unless it is already listed.
-- **`puzzle-skills`**: already installed in step 3. The update below brings it up to date.
-
-```bash
-claude plugin install puzzle@puzzle-skills --scope user
-```
+- **`puzzle-skills`**: already installed in step 3. The update below brings it up to date. It carries a Puzzle connection of its own; a user who connected Puzzle another way, step 1 included, keeps that connection, and Claude Code hides the plugin's copy. Don't add a second one.
 
 ```bash
 claude plugin install puzzle-runs@puzzle-skills --scope user
@@ -181,4 +175,4 @@ Tell the user that `puzzle-runs` turns run logging on for every Claude Code sess
 
 With `puzzle-runs` installed, the run logging lines of the block from step 4 are repeated by the plugin. Keep the block; it still tells later sessions which process your work belongs to.
 
-A plugin loads when a session starts, so ask the user to start a new session. If you installed `puzzle`, they run `/mcp` in it, choose `plugin:puzzle:puzzle`, and sign in. Puzzle asks which workspace to connect.
+A plugin loads when a session starts, so ask the user to start a new session. If `claude mcp list` shows Puzzle as needing authentication, they run `/mcp` in it, choose the Puzzle entry, and sign in. Puzzle asks which workspace to connect.
