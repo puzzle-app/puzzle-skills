@@ -16,7 +16,19 @@ Puzzle is a map of how a business runs: processes, the team, the tools and the d
 
 If the Puzzle tools are already in your tool list (`list_tabs`, `list_sections`, `list_steps`), you are connected. Don't add a second connection. Go to step 2.
 
-Otherwise add a remote MCP server (streamable HTTP) at:
+**If you are Claude Code**, the Puzzle plugin brings the connection and the sixteen skills together. Tell the user what you are installing, then run:
+
+```bash
+claude plugin marketplace add puzzle-app/puzzle-skills
+```
+
+```bash
+claude plugin install puzzle-skills@puzzle-skills --scope user
+```
+
+A plugin loads when a session starts. Ask the user to start a new session, run `/mcp`, choose the Puzzle entry and sign in (Puzzle asks which workspace to connect), then send you this page again. In that session the Puzzle tools are in your tool list, so you go to step 2, and step 3 is already done.
+
+Any other agent adds a remote MCP server (streamable HTTP) at:
 
 ```text
 https://app.puzzleapp.io/mcp
@@ -42,7 +54,7 @@ The sixteen skills are the method for working in Puzzle. Save all of them where 
 Tell the user where you will save them and wait for their yes. Then use the first of these that fits you:
 
 - **You have your own skills folder or skills system.** Save every folder under `skills/` in the repository there, whole (the `SKILL.md` and any files beside it), under its own name.
-- **You are Claude Code.** Install the skills plugin:
+- **You are Claude Code.** The plugin from step 1 holds the skills. If it is not installed yet (Puzzle was connected another way), install it now; it will not add a second connection:
 
   ```bash
   claude plugin marketplace add puzzle-app/puzzle-skills

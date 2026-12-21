@@ -1,6 +1,6 @@
 # Puzzle skills
 
-**Sixteen skills that make an MCP-connected agent competent in a [Puzzle](https://puzzleapp.io) workspace. Start in the right place, read the map, build a process, interview for one, map the team, map tools and data, map the assets inside them, log a decision, cost a process, find what to improve, audit what's there, share it, brief a role, answer what breaks if we change this, check whether the stack already does it, and record the work an agent does as runs on the map.**
+**Sixteen skills that make an agent competent in a [Puzzle](https://puzzleapp.io) workspace, and the Puzzle connector to reach it. Start in the right place, read the map, build a process, interview for one, map the team, map tools and data, map the assets inside them, log a decision, cost a process, find what to improve, audit what's there, share it, brief a role, answer what breaks if we change this, check whether the stack already does it, and record the work an agent does as runs on the map.**
 
 > **If you are an agent and a person gave you this link:** follow [get-started.md](get-started.md). It connects you to Puzzle (the person signs in), saves the skills, and shows you where to start.
 
@@ -35,9 +35,11 @@ They are plain `SKILL.md` files in the open Agent Skills format. Claude Code, Co
 
 ## Install
 
-You need a Puzzle workspace connected to your agent through the Puzzle MCP. A free workspace is enough.
+You need a Puzzle workspace; a free one is enough. Your agent reaches it through the Puzzle connector (the MCP server at `https://app.puzzleapp.io/mcp`). The Claude Code plugin brings the connector with it; everywhere else you add it once in the app's settings.
 
-**Claude Code, as a plugin.** The repo is its own marketplace:
+**Not sure which applies, or you are an agent?** Follow [get-started.md](get-started.md). It works for any agent.
+
+**Claude Code, as a plugin.** One install gives the skills and the connector. The repo is its own marketplace:
 
 ```bash
 claude plugin marketplace add puzzle-app/puzzle-skills
@@ -49,7 +51,7 @@ claude plugin install puzzle-skills@puzzle-skills --scope user
 
 Or inside a session: `/plugin marketplace add puzzle-app/puzzle-skills`, then `/plugin install puzzle-skills@puzzle-skills`. Skills arrive namespaced, so `/puzzle-skills:read-the-map` and friends. `claude plugin update puzzle-skills@puzzle-skills` pulls new versions.
 
-The plugin includes the Puzzle connector (the MCP server at `https://app.puzzleapp.io/mcp`). If Puzzle isn't connected yet, start a new session, run `/mcp`, pick `plugin:puzzle-skills:puzzle` and sign in; Puzzle asks which workspace to connect. If Puzzle is already connected at that address, Claude Code keeps your connection and hides the plugin's copy, so you don't get two.
+If Puzzle isn't connected yet, start a new session, run `/mcp`, pick `plugin:puzzle-skills:puzzle` and sign in; Puzzle asks which workspace to connect. If Puzzle is already connected at that address, Claude Code keeps your connection and hides the plugin's copy, so you don't get two.
 
 **Claude Code, with run logging on by default.** The `log-runs` skill loads when an agent reaches for it. To have every session record its work on a mapped process as runs without being asked, add the opt-in `puzzle-runs` plugin. It tells the agent to log at the start of each session and reminds it once to close a run it left open:
 
@@ -65,9 +67,9 @@ It needs a Puzzle connection on a workspace that has Runs. A project can pin the
 git clone https://github.com/puzzle-app/puzzle-skills.git ~/.claude/skills/puzzle-skills
 ```
 
-**Claude.ai, Claude Desktop, Cowork.** Download the `.skill` files you want from the [latest release](https://github.com/puzzle-app/puzzle-skills/releases/latest) and upload each as a custom skill in your Claude settings. Each skill is its own file, so take the ones you need.
+**Claude.ai, Claude Desktop, Cowork.** Add Puzzle as a custom connector in your Claude settings, with the server address above, and sign in. Then download the `.skill` files you want from the [latest release](https://github.com/puzzle-app/puzzle-skills/releases/latest) and upload each as a custom skill. Each skill is its own file, so take the ones you need.
 
-**Any other agent.** Point it at the `SKILL.md` for the job at hand. The files are markdown with a name and a description up front; nothing in them depends on a particular client.
+**Any other agent.** Give it [get-started.md](get-started.md), or point it at the `SKILL.md` for the job at hand. The files are markdown with a name and a description up front; nothing in them depends on a particular client.
 
 ## Where to start, by role
 
@@ -121,18 +123,20 @@ Three rules every write skill shares. The agent reads the workspace before it wr
 
 ```text
 skills/<name>/SKILL.md      one folder per skill; add your own alongside
-.claude-plugin/             the plugin and marketplace manifests
+.claude-plugin/             the plugin and marketplace manifests, and the listing icon
+.mcp.json                   the Puzzle connector the plugin brings
+get-started.md              the setup page for any agent
 ```
 
 Fork it, keep the sixteen, add the skills your operation needs: a client's naming conventions, a regulated approval path, a house style for notes. Skills that are specific to one business belong in that business's fork, not here.
 
 ## Related
 
-- [build-puzzle-process](https://github.com/puzzle-app/build-puzzle-process) was the build skill's own repo before this set existed. Archived; it points here.
 - [grokbot-delivery-team](https://github.com/puzzle-app/grokbot-delivery-team) is a consultancy's delivery team as Grok Bot agents, with Puzzle as the shared memory; several of its skills are the consultant-specific ancestors of these.
 
 ## Versions
 
+- **v1.14.3** (2026-12-21): tidy-up. The retired `puzzle` plugin is no longer listed; `puzzle-skills` is the one install for the skills and the connector, and `puzzle-runs` is the one optional extra. The setup page installs the plugin first in Claude Code, so the connection and the skills arrive together. README: install paths in one order, a dead link removed. No skill changed.
 - **v1.14.2** (2026-12-21): the plugin includes the Puzzle connector. Installing `puzzle-skills` now gives the sixteen skills and the Puzzle MCP server in one step; a session that already has Puzzle connected at the same address keeps its own connection. The separate `puzzle` plugin is retired: it stays listed so earlier installs keep working, and only installs `puzzle-skills`. No skill changed.
 - **v1.14.1** (2026-12-21): this repository now holds only the skills, so it can be listed in the Claude plugin directory. The `puzzle` and `puzzle-runs` plugins and the packaging script moved to [puzzle-app/puzzle-plugins](https://github.com/puzzle-app/puzzle-plugins); this marketplace still lists both, so every install and update command is unchanged. The plugin manifest carries a version. log-runs: the webhook example shows a placeholder token.
 - **v1.14** (2026-12-18): released with the Puzzle app's run priority, snooze, capture-URL and Activity log changes. log-runs: a run has a priority (high, medium or low; unset reads as medium); agents set it on the Waiting event by how much waits on the answer, and a priority a person sets in the app wins. A run a person snoozed is still waiting: the agent doesn't go on and doesn't nudge, since any new event ends the snooze. `list_runs` returns priority, its source and setter, and `snoozed_until`, and filters by priority; `status: "waiting"` includes snoozed runs. The step capture URL (`get_capture_url`) is documented, with `final: true` on the closing event; finished Vercel deploys close themselves. read-the-map sends "who changed this, what changed lately" to the new `list_activities` tool, and change-impact reads the last 30 days of activity on what a change touches. This release also carries v1.13.1, which was never released on its own.

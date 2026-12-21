@@ -10,15 +10,6 @@
       "description": "Puzzle in one install: the Puzzle MCP connector plus sixteen skills that make an agent competent in a Puzzle workspace."
     },
     {
-      "name": "puzzle",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/puzzle-app/puzzle-plugins.git",
-        "path": "puzzle"
-      },
-      "description": "Retired: puzzle-skills now includes the Puzzle MCP connector. Kept so earlier installs keep working; it only installs puzzle-skills."
-    },
-    {
       "name": "puzzle-runs",
       "source": {
         "source": "git-subdir",
